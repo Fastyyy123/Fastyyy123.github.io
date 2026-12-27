@@ -1,0 +1,39 @@
+{{- $page := . -}}
+{{- $imgs := $page.Resources.ByType "image" -}}
+
+{{- $img := false -}}
+{{- range slice "*feature*" "*cover*" "*thumb*" -}}
+  {{- if not $img -}}{{- $img = $imgs.GetMatch . -}}{{- end -}}
+{{- end -}}
+
+{{- if not $img -}}
+  {{- $best := false -}}
+  {{- $bestScore := 99.0 -}}
+  {{- range $imgs -}}
+    {{- if and (ne .MediaType.SubType "svg") (ge .Width 400) (ge .Height 250) -}}
+      {{- $r := div (float .Width) (float .Height) -}}
+      {{- $score := math.Abs (math.Log (div $r 1.6)) -}}
+      {{- if lt $score $bestScore -}}
+        {{- $bestScore = $score -}}
+        {{- $best = . -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if and $best (lt $bestScore 0.9) -}}
+    {{- $img = $best -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $url := "" -}}
+{{- $svg := false -}}
+{{- with $img -}}
+  {{- if eq .MediaType.SubType "svg" -}}
+    {{- $url = .RelPermalink -}}
+    {{- $svg = true -}}
+  {{- else -}}
+    {{- $thumb := .Resize "900x webp q82" -}}
+    {{- $url = $thumb.RelPermalink -}}
+  {{- end -}}
+{{- end -}}
+
+{{- return (dict "url" $url "svg" $svg) -}}

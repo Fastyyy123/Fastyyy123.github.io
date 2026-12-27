@@ -1,0 +1,42 @@
+{{ $limit := .Site.Params.homepage.recentLimit | default 20 }}
+{{ $pages := where .Site.RegularPages "Type" "in" .Site.Params.mainSections }}
+{{ $pages = $pages.ByDate.Reverse }}
+
+{{ if $pages }}
+  {{ $tones := slice "lavender" "lilac" "wisteria" "orchid" "amethyst" }}
+  <section class="home">
+    <div class="home-head">
+      <h1 class="home-head__title">NOTES</h1>
+    </div>
+
+    {{ $shown := first $limit $pages }}
+
+    <div class="notes{{ if le (len $shown) 4 }} notes--few{{ end }}">
+      {{ range $i, $p := $shown }}
+        {{ $tone := index $tones (mod $i 5) }}
+
+        {{ if eq (mod $i 6) 5 }}{{ $tone = "night" }}{{ end }}
+        {{ $t := partial "home/thumb.html" . }}
+        <div class="note-pin">
+          <article class="note note--{{ $tone }}">
+            <span class="note__tape" aria-hidden="true"></span>
+            <div class="note__top">
+              <time class="note__date" datetime="{{ .Date.Format "2006-01-02" }}">
+                {{ .Date.Format "02.01.2006" }}
+              </time>
+            </div>
+            {{ with $t.url }}
+              <div class="note__photo">
+                <img src="{{ . }}" alt="" loading="lazy" width="600" height="375" />
+              </div>
+            {{ end }}
+            <h2 class="note__title">{{ .Title }}</h2>
+            <p class="note__excerpt">{{ partial "home/summary.html" . }}</p>
+            <a class="note__link" href="{{ .RelPermalink }}" aria-label="{{ .Title }}"></a>
+          </article>
+          <span class="note__tape note__tape--bg" aria-hidden="true"></span>
+        </div>
+      {{ end }}
+    </div>
+  </section>
+{{ end }}

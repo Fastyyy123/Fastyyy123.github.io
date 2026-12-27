@@ -1,0 +1,39 @@
+{{ define "main" }}
+  {{ $p := .Params }}
+  {{ $name := $p.name | default .Site.Title }}
+  {{ $role := $p.role | default "" }}
+
+  <div class="about">
+    <div class="home-head">
+      <h1 class="home-head__title">bio</h1>
+    </div>
+
+    <div class="about-board">
+      <div class="note-pin about-pin about-pin--a">
+        <article class="note note--lavender about-main">
+          <span class="note__tape" aria-hidden="true"></span>
+          <div class="about-main__top">
+            <div class="about-polaroid">
+              <video
+                src="{{ "img/avatar.mp4" | relURL }}"
+                autoplay
+                muted
+                loop
+                playsinline
+                aria-hidden="true"
+              ></video>
+            </div>
+            <div class="about-main__intro">
+              <p class="about-kicker">привет, я</p>
+              <h2 class="about-name">{{ $name }}</h2>
+              {{ with $role }}<p class="about-role">{{ . }}</p>{{ end }}
+            </div>
+          </div>
+          <div class="about-bio">
+            {{ .Content }}
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+{{ end }}

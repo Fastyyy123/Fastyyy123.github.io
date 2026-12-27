@@ -1,0 +1,74 @@
+{{ $type := lower .Type }}
+{{ $shellLike := in (slice "bash" "sh" "shell" "zsh" "console" "text" "txt" "") $type }}
+{{ $firstOut := -1 }}
+{{ $clean := true }}
+
+{{ if $shellLike }}
+  {{ $inner := replace .Inner "\r" "" }}
+  {{ $lines := split (trim $inner "\n") "\n" }}
+  {{ range $i, $ln := $lines }}
+    {{ $isTotal := strings.HasPrefix $ln "total " }}
+    {{ $isEntry := gt (len (findRE "^[-dlbcps][-rwxStT]{9}[ \t@.+]" $ln 1)) 0 }}
+    {{ if or $isTotal $isEntry }}
+      {{ if lt $firstOut 0 }}{{ $firstOut = $i }}{{ end }}
+    {{ else if ge $firstOut 0 }}
+      {{ $clean = false }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+{{ if and $clean (ge $firstOut 0) }}
+
+  {{ $inner := replace .Inner "\r" "" }}
+  {{ $lines := split (trim $inner "\n") "\n" }}
+  {{ $cmdText := delimit (first $firstOut $lines) "\n" }}
+  {{ $outLines := after $firstOut $lines }}
+  <div class="ls-hybrid">
+    <div class="ls-scroll">
+      {{- if gt $firstOut 0 }}
+        {{ transform.Highlight $cmdText "bash" }}
+      {{- end }}
+      <div class="ls-panel">
+        {{ range $ln := $outLines }}
+          {{ if strings.HasPrefix $ln "total " }}
+            <div class="ls-total">{{ $ln }}</div>
+          {{ else }}
+
+            {{ $fields := split (replaceRE " +" " " $ln) " " }}
+            {{ if ge (len $fields) 9 }}
+              {{ $perm := index $fields 0 }}
+              {{ $name := delimit (after 8 $fields) " " }}
+              {{ $t := "file" }}
+              {{ if strings.HasPrefix $perm "d" }}
+                {{ $t = "dir" }}
+              {{ else if strings.HasPrefix $perm "l" }}
+                {{ $t = "link" }}
+              {{ else if strings.Contains $perm "x" }}
+                {{ $t = "exec" }}
+              {{ end }}
+              {{ if eq $t "file" }}
+                {{ $lname := lower $name }}
+                {{ if findRE `\.(deb|xz|gz|bz2|zst|tar|tgz|zip|rar|7z|iso|rpm)$` $lname 1 }}
+                  {{ $t = "arch" }}
+                {{ else if findRE `\.(png|jpe?g|gif|webp|svg|bmp)$` $lname 1 }}
+                  {{ $t = "img" }}
+                {{ end }}
+              {{ end }}
+              <div class="ls-row">
+                <span class="ls-perm ls-t-{{ $t }}">{{ $perm }}</span>
+                <span class="ls-nlink">{{ index $fields 1 }}</span>
+                <span class="ls-owner">{{ index $fields 2 }} {{ index $fields 3 }}</span>
+                <span class="ls-size">{{ index $fields 4 }}</span>
+                <span class="ls-date">{{ index $fields 5 }} {{ index $fields 6 }} {{ index $fields 7 }}</span>
+                <span class="ls-name ls-t-{{ $t }}">{{ $name }}</span>
+              </div>
+            {{ end }}
+          {{ end }}
+        {{ end }}
+      </div>
+    </div>
+  </div>
+{{ else }}
+  {{ $result := transform.HighlightCodeBlock . }}
+  {{ $result.Wrapped }}
+{{ end }}

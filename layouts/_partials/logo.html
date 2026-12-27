@@ -1,0 +1,24 @@
+{{- if .Site.Params.header.logo }}
+  {{- $logo := resources.Get .Site.Params.header.logo }}
+  {{- if $logo }}
+    <a href="{{ "" | relLangURL }}" class="mr-2" aria-label="{{ .Site.Title }}">
+      <video
+        src="{{ $logo.Permalink }}"
+        autoplay
+        muted
+        loop
+        playsinline
+        class="site-avatar"
+        style="width: 42px; height: 42px; border-radius: 9999px; object-fit: cover"
+      ></video>
+    </a>
+  {{- end }}
+{{- end }}
+{{- if .Site.Params.header.showTitle | default true }}
+  <a
+    class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2"
+    rel="me"
+    href="{{ "" | relLangURL }}"
+    >{{ .Site.Title | markdownify | emojify }}</a
+  >
+{{- end }}

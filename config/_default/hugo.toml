@@ -1,0 +1,10 @@
+theme = "congo"
+defaultContentLanguage = "ru"
+
+baseURL = "/"
+
+enableRobotsTXT = true
+summaryLength = 0
+
+[pagination]
+  pagerSize = 15

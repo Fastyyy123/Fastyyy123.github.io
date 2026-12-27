@@ -1,0 +1,27 @@
+[[main]]
+  name = "blog"
+  url = "/"
+  weight = 10
+
+[[main]]
+  name = "telegram"
+  url = "https://t.me/Fastyyy123"
+  weight = 30
+  [main.params]
+    icon = "telegram"
+    showName = false
+    target = "_blank"
+
+[[main]]
+  name = "github"
+  url = "https://github.com/Fastyyy123"
+  weight = 40
+  [main.params]
+    icon = "github"
+    showName = false
+    target = "_blank"
+
+[[main]]
+  name = "about me"
+  pageRef = "about"
+  weight = 50

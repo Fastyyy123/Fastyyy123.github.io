@@ -1,0 +1,27 @@
+<nav class="toc-nav" aria-label="Оглавление">
+  <button
+    class="toc-nav__toggle"
+    type="button"
+    aria-expanded="false"
+    aria-controls="toc-nav-body"
+  >
+    <span>Содержание</span>
+    <svg
+      class="toc-nav__chevron"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  </button>
+  <p class="toc-nav__title">Содержание</p>
+  <div class="toc-nav__body" id="toc-nav-body">
+    <span class="toc-nav__indicator" aria-hidden="true"></span>
+    {{ .TableOfContents | emojify }}
+  </div>
+</nav>

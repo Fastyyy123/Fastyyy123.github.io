@@ -1,0 +1,10 @@
+locale = "ru-RU"
+
+title = "my blog"
+
+[params]
+  dateFormat = "02.01.2006"
+  mainSections = ["posts"]
+
+[params.author]
+  name = "fASTYYY"

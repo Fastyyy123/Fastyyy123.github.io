@@ -1,0 +1,7 @@
+{{- $s := .Description -}}
+{{- if not $s -}}
+  {{- $s = .Plain | replaceRE `\s+` " " | htmlUnescape | strings.TrimSpace | truncate 175 -}}
+{{- else -}}
+  {{- $s = $s | htmlUnescape -}}
+{{- end -}}
+{{- return $s -}}
