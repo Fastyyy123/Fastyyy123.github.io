@@ -56,12 +56,12 @@ LinuxCentos7_3_10_1062x64 - A Profile for Linux Centos7.3.10.1062 x64
 
 ---
 
+для дополнительного ознакомления парочка материалов: 
+
 https://www.virusbulletin.com/uploads/pdf/conference/vb2025/papers/Unmasking-the-unseen-a-deep-dive-into-modern-Linux-rootkits-and-their-detection.pdf
 
 https://malwareintel.es/blog/rootkits-bootkits/
 
-
-
-eBPF-based rootkits
-
-
+eBPF-based rootkits:
+- https://alpha-cyber.com/ghostmap-ebpf-rootkit - классный разбор
+- https://lolcads.github.io/posts/2023/12/bpf_memory_forensics_with_volatility3 - авторы рассказывают о том, как злоумышленники используют подсистему eBPF в ядре Linux для создания скрытных руткитов, и представляют семь новых плагинов для фреймворка volatility 3ей версии
